@@ -1,10 +1,12 @@
 *.o
 *.exe
 *.pro.user
+.qtcreator/
 .qmake.stash
 moc_*
 qrc_*
 Makefile
 TaxiTienSa
 build/
+*~
 

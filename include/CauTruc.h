@@ -87,16 +87,24 @@ public:
 
     void xoaGiaTri(const T& x) {
         int j = 0;
-        for (int i = 0; i < n; ++i)
-            if (!(data[i] == x)) data[j++] = std::move(data[i]);
+        for (int i = 0; i < n; ++i) {
+            if (!(data[i] == x)) {
+                if (j != i) data[j] = std::move(data[i]);
+                ++j;
+            }
+        }
         n = j;
     }
 
     template <typename Pred>
     bool xoaNeu(Pred dk) {
         int j = 0;
-        for (int i = 0; i < n; ++i)
-            if (!dk(data[i])) data[j++] = std::move(data[i]);
+        for (int i = 0; i < n; ++i) {
+            if (!dk(data[i])) {
+                if (j != i) data[j] = std::move(data[i]);
+                ++j;
+            }
+        }
         bool coXoa = (j != n);
         n = j;
         return coXoa;

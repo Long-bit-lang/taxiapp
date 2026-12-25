@@ -1,0 +1,503 @@
+\documentclass[12pt,a4paper]{article}
+
+% =====================================================================
+% GOI TIENG VIET & FONT CHU (Tuong thich 100% Overleaf pdfLaTeX & TeX Live)
+% =====================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage[vietnamese]{babel}
+
+% =====================================================================
+% BO CUC TRANG, BANG, BIEU DO, CODE & HOP NOI BAT
+% =====================================================================
+\usepackage[top=2.2cm, bottom=2.2cm, left=2.5cm, right=2.2cm]{geometry}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{positioning, shapes.geometric, arrows.meta, fit, backgrounds}
+\usepackage[colorlinks=true, linkcolor=NavyBlue, urlcolor=NavyBlue, citecolor=NavyBlue]{hyperref}
+\usepackage{bookmark}
+
+% =====================================================================
+% BANG MAU CHU DAO
+% =====================================================================
+\definecolor{NavyBlue}{RGB}{27, 67, 117}
+\definecolor{AccentBlue}{RGB}{66, 133, 199}
+\definecolor{LightBlue}{RGB}{235, 243, 252}
+\definecolor{CodeBg}{RGB}{247, 249, 252}
+\definecolor{CodeFrame}{RGB}{208, 218, 230}
+\definecolor{CodeKeyword}{RGB}{0, 82, 165}
+\definecolor{CodeComment}{RGB}{74, 124, 89}
+\definecolor{CodeString}{RGB}{168, 52, 42}
+\definecolor{MutedGray}{RGB}{90, 96, 105}
+\definecolor{WarnBg}{RGB}{255, 248, 236}
+\definecolor{WarnBorder}{RGB}{214, 137, 16}
+
+% =====================================================================
+% DINH DANG TIEU DE & HEADER / FOOTER
+% =====================================================================
+\titleformat{\section}{\Large\bfseries\color{NavyBlue}}{\thesection.}{0.6em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{AccentBlue}}{\thesubsection}{0.5em}{}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{NavyBlue}}{\thesubsubsection}{0.5em}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\headheight}{15pt}
+\emergencystretch=3em
+\renewcommand{\arraystretch}{1.28}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{MutedGray}Phân tích OOP \& Cấu trúc Dữ liệu --- Hệ thống Quản lý Taxi Tiên Sa}
+\fancyhead[R]{\small\color{MutedGray}C++17 / Qt5}
+\fancyfoot[C]{\small\color{MutedGray}Trang \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% =====================================================================
+% DINH DANG KHUNG CODE C++ (Ho tro ky tu tieng Viet UTF-8)
+% =====================================================================
+\lstdefinestyle{cppstyle}{
+    language=C++,
+    backgroundcolor=\color{CodeBg},
+    frame=single,
+    rulecolor=\color{CodeFrame},
+    frameround=tttt,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\bfseries\color{CodeKeyword},
+    commentstyle=\itshape\color{CodeComment},
+    stringstyle=\color{CodeString},
+    numbers=left,
+    numberstyle=\tiny\color{MutedGray},
+    numbersep=8pt,
+    tabsize=4,
+    breaklines=true,
+    breakatwhitespace=true,
+    showstringspaces=false,
+    xleftmargin=12pt,
+    xrightmargin=4pt,
+    aboveskip=8pt,
+    belowskip=8pt,
+    morekeywords={override, noexcept, nullptr, unique_ptr, shared_ptr, make_unique},
+    escapeinside={(*@}{@*)}
+}
+\lstset{style=cppstyle}
+\renewcommand{\lstlistingname}{Đoạn mã}
+
+% =====================================================================
+% HOP GHI CHU & DIEM NHAN
+% =====================================================================
+\newtcolorbox{highlightbox}[1]{
+    colback=LightBlue,
+    colframe=AccentBlue,
+    fonttitle=\bfseries,
+    title=#1,
+    boxrule=0.8pt,
+    arc=3pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+\newtcolorbox{warnbox}[1]{
+    colback=WarnBg,
+    colframe=WarnBorder,
+    fonttitle=\bfseries,
+    title=#1,
+    boxrule=0.8pt,
+    arc=3pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+% =====================================================================
+% NOI DUNG BAO CAO
+% =====================================================================
+\begin{document}
+
+% -------------------- TRANG BIA --------------------
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+    \centering
+    \vspace*{1.2cm}
+    {\large\bfseries\color{NavyBlue} BÁO CÁO PHÂN TÍCH KỸ THUẬT ĐỒ ÁN \par}
+    \vspace{0.3cm}
+    {\color{AccentBlue}\rule{0.75\textwidth}{1.5pt}\par}
+    \vspace{1.2cm}
+
+    {\LARGE\bfseries\color{NavyBlue} LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG (OOP) \\[0.35cm]
+    VÀ CẤU TRÚC DỮ LIỆU --- GIẢI THUẬT \par}
+    \vspace{0.6cm}
+    {\Large\color{AccentBlue} Trong Hệ Thống Quản Lý Taxi Tiên Sa (C++17 / Qt5) \par}
+
+    \vspace{1.6cm}
+    \begin{tcolorbox}[colback=LightBlue, colframe=NavyBlue, width=0.88\textwidth, arc=4pt, boxrule=0.9pt]
+        \textbf{Phạm vi tài liệu:}
+        \begin{itemize}[leftmargin=1.4em, itemsep=3pt]
+            \item Tổng quan kiến trúc phân tầng và tổ chức mã nguồn (\texttt{include/}, \texttt{src/gui/}, \texttt{data/}).
+            \item Phân tích chi tiết 4 tính chất OOP, quan hệ giữa các lớp và các kỹ thuật C++ hiện đại (Rule of Five, Smart Pointer, Observer/Facade/Factory).
+            \item Phân tích 3 cấu trúc dữ liệu tự cài đặt (\texttt{DanhSach<T>}, \texttt{Cap<A, B>}, \texttt{Map<K, V>}), bảng băm tối ưu UI (\texttt{QHash}, \texttt{QSet}) và độ phức tạp Big-O.
+            \item Đánh giá hạn chế, hướng cải tiến và bộ câu hỏi vấn đáp trọng tâm.
+        \end{itemize}
+    \end{tcolorbox}
+
+    \vfill
+    \begin{tabular}{rl}
+        \textbf{Ngôn ngữ \& Công nghệ:} & C++17, Qt5 Widgets, qmake \\
+        \textbf{Mã nguồn đối chiếu:} & \texttt{include/*.h}, \texttt{src/main.cpp}, \texttt{src/gui/*} \\
+        \textbf{Năm học / Thực hiện:} & \today \\
+    \end{tabular}
+    \vspace{1.0cm}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+
+% -------------------- MUC LUC --------------------
+\tableofcontents
+\newpage
+
+% =====================================================================
+% PHAN 1: TONG QUAN KIEN TRUC HE THONG
+% =====================================================================
+\section{Tổng quan kiến trúc hệ thống và tổ chức mã nguồn}
+
+Điểm thiết kế nổi bật của đồ án \textbf{Hệ thống Quản lý Taxi Tiên Sa} là sự \textbf{tách biệt hoàn toàn giữa tầng logic C++ thuần (\texttt{include/}) và tầng giao diện đồ họa Qt5 (\texttt{src/gui/})}. Toàn bộ 12 tệp tiêu đề trong \texttt{include/} không hề phụ thuộc vào bất kỳ lớp \texttt{Q*} nào của Qt, nhờ đó phần nghiệp vụ có thể tái sử dụng độc lập trên giao diện dòng lệnh (Console) hoặc chuyển sang framework giao diện khác mà không phải viết lại logic.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.55cm,
+        layer/.style={
+            rectangle, rounded corners=4pt, draw=NavyBlue, thick,
+            fill=LightBlue, text width=13.4cm, align=left, inner sep=8pt, font=\small
+        },
+        arrow/.style={-{Stealth[length=2.8mm]}, very thick, draw=AccentBlue}
+    ]
+        \node[layer] (gui) {
+            \textbf{1. Tầng Giao diện (Presentation Layer --- \texttt{src/gui/}, Qt5 Widgets)}\\
+            \texttt{LoginWidget}, \texttt{MainWindow}, \texttt{DriverPage}, \texttt{TaxiPage}, \texttt{BookingPage}, \texttt{TripPage}, \texttt{StatsPage}, \texttt{DriverDialog}, \texttt{AssignDriverDialog}. Dùng \texttt{QHash}/\texttt{QSet} tăng tốc hiển thị và Signals/Slots để đồng bộ giữa các tab.
+        };
+        \node[layer, below=of gui] (bll) {
+            \textbf{2. Tầng Nghiệp vụ \& Điều phối (Business Logic Layer --- \texttt{include/})}\\
+            \texttt{HeThongTaxi} (Facade), \texttt{QuanLyTaiKhoan}, \texttt{QuanLyTaiXe}, \texttt{QuanLyTaxi}, \texttt{QuanLyChuyenXe}, \texttt{TinhLuong}, \texttt{Common}. Đóng gói quy tắc kiểm tra dữ liệu, tự sinh mã, khớp xe và tính lương.
+        };
+        \node[layer, below=of bll] (domain) {
+            \textbf{3. Tầng Thực thể \& Cấu trúc Dữ liệu (Domain \& Core Structures --- \texttt{include/})}\\
+            Thực thể: \texttt{NguoiDung} (\texttt{QuanLy}, \texttt{DieuHanh}), \texttt{TaiKhoan}, \texttt{TaiXe}, \texttt{Taxi}, \texttt{ChuyenXe}.\\
+            CTDL tự cài đặt (\texttt{CauTruc.h}): \texttt{DanhSach<T>}, \texttt{Map<Key, Value>}, \texttt{Cap<A, B>}.
+        };
+        \node[layer, below=of domain] (data) {
+            \textbf{4. Tầng Lưu trữ Bền vững (Persistence Layer --- \texttt{data/*.txt})}\\
+            Lưu tệp văn bản phân tách bằng ký tự \texttt{|}: \texttt{taikhoan.txt}, \texttt{taixe.txt}, \texttt{taxi.txt}, \texttt{chuyenxe.txt}.
+        };
+
+        \draw[arrow] (gui) -- (bll);
+        \draw[arrow] (bll) -- (domain);
+        \draw[arrow] (domain) -- (data);
+    \end{tikzpicture}
+    \caption{Kiến trúc 4 tầng của Hệ thống Quản lý Taxi Tiên Sa.}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering\small
+    \caption{Phân bố các nhóm lớp chính trong mã nguồn.}
+    \begin{tabularx}{\textwidth}{>{\bfseries}l >{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X}
+        \toprule
+        Nhóm thành phần & Tệp nguồn tiêu biểu & Trách nhiệm chính \\
+        \midrule
+        CTDL tự cài đặt & \texttt{include/CauTruc.h} & Cung cấp \texttt{DanhSach<T>}, \texttt{Map<K, V>}, \texttt{Cap<A, B>} thay thế STL. \\
+        Tiện ích chung & \texttt{include/Common.h} & Định nghĩa \texttt{Date}, các \texttt{enum}, hàm tách chuỗi \texttt{split()}, kiểm tra tuổi và hạng GPLX. \\
+        Thực thể (Entity) & \texttt{TaiXe.h}, \texttt{Taxi.h}, \texttt{ChuyenXe.h}, \texttt{NguoiDung.h} & Biểu diễn đối tượng nghiệp vụ, đóng gói thuộc tính và hành vi cốt lõi. \\
+        Quản lý (Manager) & \texttt{QuanLy*.h}, \texttt{TinhLuong.h}, \texttt{HeThongTaxi.h} & Thực hiện CRUD, ràng buộc nghiệp vụ, đọc/ghi tệp và tổng hợp bảng lương. \\
+        Giao diện (GUI) & \texttt{src/main.cpp}, \texttt{src/gui/*.h, *.cpp} & Hiển thị bảng biểu, tiếp nhận thao tác người dùng và đồng bộ trạng thái giữa các màn hình. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% =====================================================================
+% PHAN 2: PHAN TICH LAP TRINH HUONG DOI TUONG (OOP)
+% =====================================================================
+\section{Phân tích Lập trình Hướng đối tượng (OOP)}
+
+\subsection{Bốn tính chất cốt lõi của OOP trong mã nguồn}
+
+\subsubsection{Tính Đóng gói (Encapsulation)}
+Toàn bộ dữ liệu nghiệp vụ quan trọng đều được ẩn trong phạm vi \texttt{private} (hoặc \texttt{protected} đối với lớp cha \texttt{NguoiDung}) và chỉ cho phép tương tác qua các phương thức \texttt{public} có kiểm soát:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Bảo vệ trạng thái nội bộ ở lớp thực thể:} Trong \texttt{Taxi.h}, danh sách tài xế \texttt{dsMaTaiXe} được để \texttt{private}; bên ngoài không được sửa trực tiếp mà phải gọi \texttt{themTaiXe(maTX)} (tự động kiểm tra chống trùng bằng \texttt{!dsMaTaiXe.chua(maTX)}) hoặc \texttt{xoaTaiXe(maTX)}.
+    \item \textbf{Tự động hóa ràng buộc khởi tạo:} Trong \texttt{ChuyenXe.h}, ngay khi khởi tạo đối tượng \texttt{ChuyenXe}, constructor tự động gọi \texttt{tinhCuocPhi()} theo công thức $\text{Cước phí} = 11{,}000 + \text{km} \times 15{,}000$ để đảm bảo dữ liệu luôn nhất quán.
+    \item \textbf{Đóng gói thao tác lưu trữ:} Các lớp \texttt{QuanLyTaiXe}, \texttt{QuanLyTaxi}, \texttt{QuanLyChuyenXe} ẩn \texttt{duongDanFile} và danh sách dữ liệu bên trong; mỗi khi gọi \texttt{them()}, \texttt{sua()}, \texttt{xoa()}, lớp tự động gọi \texttt{ghiFile()} để đồng bộ ngay xuống đĩa.
+    \item \textbf{Sử dụng \texttt{const}-correctness:} Các hàm truy xuất như \texttt{const string\& getMaTX() const} hay \texttt{const DanhSach<TaiXe>\& layDanhSach() const} vừa tránh sao chép bộ nhớ dư thừa, vừa cấm mã bên ngoài thay đổi trái phép dữ liệu nội bộ.
+\end{itemize}
+
+\subsubsection{Tính Trừu tượng (Abstraction)}
+Tính trừu tượng giúp ẩn đi chi tiết cài đặt phức tạp và chỉ lộ ra giao diện sử dụng gọn nhẹ:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Lớp trừu tượng \texttt{NguoiDung} (\texttt{include/NguoiDung.h}):} Khai báo hai \textit{phương thức thuần ảo (pure virtual)} nên không thể khởi tạo trực tiếp đối tượng \texttt{NguoiDung}. Lớp này đóng vai trò khung chuẩn bắt buộc mọi vai trò người dùng phải cung cấp danh sách chức năng được phép và tên vai trò.
+    \item \textbf{Trừu tượng hóa khởi động hệ thống:} \texttt{HeThongTaxi} cung cấp phương thức \texttt{khoiDong()} duy nhất; \texttt{main.cpp} chỉ cần gọi \texttt{heThong.khoiDong()} mà không cần biết bên trong phải đọc 4 tệp tin nào hay tách chuỗi ký tự ra sao.
+    \item \textbf{Trừu tượng hóa cấu trúc dữ liệu:} \texttt{DanhSach<T>} và \texttt{Map<Key, Value>} ẩn hoàn toàn thao tác con trỏ thô (\texttt{new[]}, \texttt{delete[]}, nút cây nhị phân, đệ quy \texttt{quickSort}, \texttt{duyetLNR}) trong vùng \texttt{private}.
+\end{itemize}
+
+\subsubsection{Tính Kế thừa (Inheritance)}
+Kế thừa được áp dụng rõ ràng ở cả hai tầng:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Kế thừa nghiệp vụ (\texttt{include/NguoiDung.h}):} Hai lớp con \texttt{QuanLy} và \texttt{DieuHanh} kế thừa \texttt{public} từ lớp cha \texttt{NguoiDung}, tái sử dụng hai thuộc tính \texttt{protected} (\texttt{tenDangNhap}, \texttt{vaiTro}), các getter và gọi constructor lớp cha qua danh sách khởi tạo (\textit{member initializer list}).
+    \item \textbf{Kế thừa giao diện Qt5 (\texttt{src/gui/}):} Các màn hình (\texttt{MainWindow}, \texttt{LoginWidget}, \texttt{DriverPage}, \texttt{TaxiPage}, \texttt{BookingPage}, \texttt{TripPage}, \texttt{StatsPage}) kế thừa \texttt{QWidget}; các hộp thoại (\texttt{DriverDialog}, \texttt{AssignDriverDialog}) kế thừa \texttt{QDialog}.
+\end{itemize}
+
+\subsubsection{Tính Đa hình (Polymorphism)}
+Đa hình là điểm trọng tâm về OOP trong dự án, xuất hiện ở cả hai dạng:
+
+\textbf{a) Đa hình động (Runtime Polymorphism --- \texttt{virtual} / \texttt{override}):}
+\begin{lstlisting}[caption={Lớp trừu tượng \texttt{NguoiDung} và hai lớp dẫn xuất (\texttt{include/NguoiDung.h}).}]
+class NguoiDung {
+protected:
+    string tenDangNhap;
+    VaiTro vaiTro;
+public:
+    NguoiDung(string tk, VaiTro vt) : tenDangNhap(tk), vaiTro(vt) {}
+    virtual ~NguoiDung() {} // Ham huy ao: tranh ro ri bo nho
+
+    virtual DanhSach<ChucNang> danhSachChucNang() const = 0; // Pure virtual
+    virtual string tenVaiTro() const = 0;                    // Pure virtual
+};
+
+class QuanLy : public NguoiDung {
+public:
+    QuanLy(string tk) : NguoiDung(tk, QUAN_LY) {}
+    DanhSach<ChucNang> danhSachChucNang() const override {
+        return {CN_QUAN_LY_TAI_XE, CN_QUAN_LY_TAXI,
+                CN_DAT_CHUYEN_XE, CN_CHUYEN_HOM_NAY, CN_THONG_KE};
+    }
+    string tenVaiTro() const override { return "(*@{\color{CodeString}\ttfamily Quản lý}@*)"; }
+};
+
+class DieuHanh : public NguoiDung {
+public:
+    DieuHanh(string tk) : NguoiDung(tk, DIEU_HANH) {}
+    DanhSach<ChucNang> danhSachChucNang() const override {
+        return {CN_DAT_CHUYEN_XE, CN_CHUYEN_HOM_NAY};
+    }
+    string tenVaiTro() const override { return "(*@{\color{CodeString}\ttfamily Điều hành}@*)"; }
+};
+\end{lstlisting}
+
+Khi đăng nhập tại \texttt{\small QuanLyTaiKhoan::kiemTraDangNhap()}, hệ thống trả về con trỏ lớp cha \texttt{\small unique\_ptr<NguoiDung>} nhưng thực chất cấp phát đối tượng lớp con (\texttt{\small make\_unique<QuanLy>(tk)} hoặc \texttt{\small make\_unique<DieuHanh>(tk)}). Sau đó tại \texttt{\small MainWindow.cpp}, giao diện gọi trực tiếp \texttt{\small nd->tenVaiTro()} và duyệt \texttt{\small nd->danhSachChucNang()} mà \textbf{không cần rẽ nhánh \texttt{if/else} theo vai trò}. Nhờ \textit{liên kết động (dynamic binding)} qua bảng phương thức ảo (\texttt{vtable}), nếu mở rộng thêm vai trò mới (như \texttt{\small KeToan : public NguoiDung}), \texttt{\small MainWindow} hầu như không phải sửa đổi (đáp ứng nguyên lý Đóng/Mở --- Open/Closed Principle).
+
+Ngoài ra, trong tầng Qt, \texttt{\small TripPage} và \texttt{\small StatsPage} ghi đè hàm ảo \texttt{\small bool eventFilter(QObject*, QEvent*) override} để bắt sự kiện nhấn chuột và cuộn bảng hiển thị ô chi tiết mở rộng.
+
+\textbf{b) Đa hình tĩnh (Compile-time Polymorphism):}
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Nạp chồng hàm / Constructor:} \texttt{TaiXe()} và \texttt{TaiXe(9 tham số)}; \texttt{Taxi()} và \texttt{Taxi(bs, sc)}; \texttt{layDanhSach()} bản thường và bản \texttt{const} trong \texttt{QuanLyTaxi.h}.
+    \item \textbf{Nạp chồng toán tử (Operator Overloading):} \texttt{operator[]} và \texttt{operator=} trong \texttt{DanhSach} và \texttt{Map}; \texttt{operator==} và \texttt{operator<} trong \texttt{Cap}.
+    \item \textbf{Lập trình tổng quát (Templates):} \texttt{DanhSach<T>}, \texttt{Map<Key, Value>}, \texttt{Cap<A, B>} được biên dịch sinh mã cho nhiều kiểu khác nhau (\texttt{TaiXe}, \texttt{Taxi}, \texttt{ChuyenXe}, \texttt{Taxi*}, \texttt{QPushButton*},...).
+\end{itemize}
+
+\subsection{Mối quan hệ giữa các lớp (Class Relationships)}
+
+\begin{figure}[htbp]
+    \centering
+    \resizebox{\textwidth}{!}{%
+    \begin{tikzpicture}[
+        cls/.style={rectangle, draw=NavyBlue, thick, fill=white, rounded corners=2pt, minimum width=2.4cm, align=center, font=\footnotesize, inner sep=5pt},
+        abscls/.style={cls, fill=LightBlue, minimum width=2.8cm},
+        inherit/.style={-{Triangle[open, length=3mm, width=2.4mm]}, thick, draw=NavyBlue},
+        comp/.style={{Diamond[length=3.2mm, width=2.2mm]}-, thick, draw=NavyBlue},
+        agg/.style={{Diamond[open, length=3.2mm, width=2.2mm]}-, thick, draw=AccentBlue}
+    ]
+        % He phan cap NguoiDung
+        \node[abscls] (nd) {\textit{\textbf{NguoiDung}}\\ \scriptsize (Abstract Class)};
+        \node[cls, below left=0.95cm and -0.45cm of nd] (ql) {\textbf{QuanLy}};
+        \node[cls, below right=0.95cm and -0.45cm of nd] (dh) {\textbf{DieuHanh}};
+        \draw[inherit] (ql.north) -- (nd.south west);
+        \draw[inherit] (dh.north) -- (nd.south east);
+
+        % HeThongTaxi Composition & GUI Aggregation
+        \node[abscls, right=3.8cm of nd] (ht) {\textbf{HeThongTaxi}\\ \scriptsize (Composition Root)};
+        \node[cls, below=0.95cm of ht, text width=4.6cm] (mgr) {\textbf{4 lớp Quản lý}\\ \scriptsize \texttt{QuanLyTaiXe}, \texttt{QuanLyTaxi},\\ \scriptsize \texttt{QuanLyChuyenXe}, \texttt{QuanLyTaiKhoan}};
+        \node[cls, right=1.8cm of ht] (mw) {\textbf{MainWindow}\\ \scriptsize \& các \texttt{*Page}};
+
+        \draw[comp] (ht.south) -- node[right, font=\scriptsize] {sở hữu trực tiếp} (mgr.north);
+        \draw[agg] (mw.west) -- node[above, font=\scriptsize] {con trỏ \texttt{*}} (ht.east);
+    \end{tikzpicture}%
+    }
+    \caption{Minh họa 3 loại quan hệ lớp chính: Kế thừa, Hợp thành (Composition) và Kết tập (Aggregation).}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering\small
+    \caption{Phân biệt các mối quan hệ giữa các lớp trong hệ thống.}
+    \begin{tabularx}{\textwidth}{>{\bfseries\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}X}
+        \toprule
+        Quan hệ & Bản chất & Ví dụ thực tế trong mã nguồn \\
+        \midrule
+        Kế thừa & \textit{is-a} (là một) & \texttt{QuanLy}, \texttt{DieuHanh} kế thừa \texttt{NguoiDung}; \texttt{DriverPage}, \texttt{TaxiPage} kế thừa \texttt{QWidget}. \\
+        Hợp thành (Composition) & \textit{has-a} chặt (chung vòng đời) & \texttt{HeThongTaxi} chứa trực tiếp 4 đối tượng \texttt{QuanLy*}; \texttt{TaiXe} chứa \texttt{Date ngaySinh}; \texttt{QuanLyTaiXe} chứa \texttt{DanhSach<TaiXe>}. \\
+        Kết tập / Liên kết (Aggregation) & \textit{uses-a} qua con trỏ / mã & Các trang GUI chỉ giữ con trỏ \texttt{HeThongTaxi* heThong} truyền từ \texttt{main.cpp}. Khi đăng xuất, \texttt{MainWindow} bị hủy (\texttt{deleteLater()}) nhưng \texttt{heThong} vẫn tồn tại. \texttt{ChuyenXe} liên kết \texttt{Taxi} và \texttt{TaiXe} qua \texttt{bienSoTaxi} và \texttt{maTaiXe}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Kỹ thuật C++ OOP nâng cao và Mẫu thiết kế (Design Patterns)}
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Quản lý tài nguyên RAII --- Rule of Five \& Rule of Three (\texttt{\small CauTruc.h}):}
+    Vì \texttt{DanhSach<T>} tự cấp phát mảng động \texttt{T* data = new T[cap]}, việc sao chép mặc định (shallow copy) sẽ khiến hai đối tượng trỏ chung một vùng nhớ và gây lỗi giải phóng hai lần (\textit{double free}). Do đó, \texttt{DanhSach<T>} cài đặt đầy đủ \textbf{Rule of Five}: Copy Constructor (deep copy), Move Constructor (\texttt{\&\&}), Copy Assignment (\texttt{operator=} dùng kỹ thuật \textit{Copy-and-Swap}), Move Assignment và Destructor ($\sim$\texttt{DanhSach}). Tương tự, \texttt{Map<K, V>} cài đặt \textbf{Rule of Three} (Copy Constructor, Copy Assignment, Destructor đệ quy).
+    \item \textbf{Smart Pointer (\texttt{unique\_ptr}, \texttt{shared\_ptr}):}
+    \texttt{QuanLyTaiKhoan::kiemTraDangNhap()} trả về \texttt{unique\_ptr<NguoiDung>} để tự động thu hồi vùng nhớ khi ra khỏi phạm vi. Khi đăng nhập thành công, \texttt{LoginWidget} chuyển sang \texttt{shared\_ptr<NguoiDung>} để truyền an toàn qua cơ chế tín hiệu Qt tới \texttt{MainWindow}.
+    \item \textbf{Ba mẫu thiết kế được áp dụng tự nhiên:}
+    \begin{itemize}[leftmargin=1.2em]
+        \item \textit{Facade Pattern:} \texttt{HeThongTaxi} che giấu 4 phân hệ quản lý con sau một điểm truy cập thống nhất.
+        \item \textit{Factory Method:} \texttt{QuanLyTaiKhoan::kiemTraDangNhap()} đóng vai trò hàm tạo đối tượng con (\texttt{QuanLy} hoặc \texttt{DieuHanh}) thông qua kiểu trả về lớp cha \texttt{NguoiDung}.
+        \item \textit{Observer Pattern (Signals \& Slots):} Các màn hình (\texttt{TaxiPage}, \texttt{TripPage}, \texttt{BookingPage}, \texttt{DriverPage}) không phụ thuộc trực tiếp vào nhau mà phát tín hiệu (\texttt{chuyenXeThayDoi}, \texttt{taiXeThayDoi}, \texttt{duLieuThayDoi}); \texttt{MainWindow} đứng giữa kết nối để đồng bộ giao diện theo thời gian thực.
+    \end{itemize}
+\end{enumerate}
+
+% =====================================================================
+% PHAN 3: CAU TRUC DU LIEU VA GIAI THUAT
+% =====================================================================
+\section{Phân tích Cấu trúc Dữ liệu và Giải thuật (CTDL \& GT)}
+
+\subsection{Ba cấu trúc dữ liệu tự cài đặt trong \texttt{include/CauTruc.h}}
+
+\subsubsection{\texttt{DanhSach<T>} --- Mảng động (Dynamic Array)}
+\texttt{DanhSach<T>} thay thế cho \texttt{std::vector<T>}, lưu trữ 3 thuộc tính nội bộ: \texttt{T* data}, \texttt{int n} (số phần tử hiện có) và \texttt{int cap} (sức chứa đã cấp phát).
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{Chiến lược tăng trưởng nhân đôi (\texttt{tangSucChua}):} Khi mảng đầy (\texttt{n == cap}), sức chứa mới được đặt bằng $4$ (nếu đang bằng $0$) hoặc $2 \times \texttt{cap}$, sau đó di chuyển phần tử cũ sang bằng \texttt{std::move} và giải phóng mảng cũ. Nhờ nhân đôi dung lượng, tổng số phép sao chép khi chèn $N$ phần tử là $1 + 2 + 4 + \dots + N < 2N$, giúp \texttt{push\_back()} đạt độ phức tạp \textbf{trung bình (amortized) $O(1)$}.
+    \item \textbf{Thuật toán xóa một lượt --- Kỹ thuật 2 con trỏ (\texttt{xoaNeu}, \texttt{xoaGiaTri}):} Dùng chỉ số đọc \texttt{i} và chỉ số ghi \texttt{j} để giữ lại các phần tử không thỏa điều kiện xóa chỉ trong \textbf{1 vòng lặp $O(n)$}, tránh chi phí $O(n^2)$ nếu gọi dịch mảng nhiều lần.
+    \item \textbf{Thuật toán sắp xếp \texttt{quickSort} khử đệ quy đuôi:} Chọn phần tử chốt (\texttt{pivot}) ở giữa đoạn \texttt{l + (r - l) / 2} để hạn chế trường hợp xấu với dữ liệu đã có thứ tự. Sau khi phân hoạch, thuật toán luôn chỉ đệ quy vào \textbf{nửa có kích thước nhỏ hơn} và dùng vòng lặp \texttt{while (l < r)} xử lý nửa lớn hơn, đảm bảo độ sâu ngăn xếp tối đa là $O(\log n)$. Thuật toán được dùng trong \texttt{QuanLyTaxi::timTaxiPhuHop()} để sắp xếp xe sẵn sàng theo biển số.
+    \item \textbf{Hỗ trợ vòng lặp hiện đại:} Hai hàm \texttt{begin()} và \texttt{end()} trả về con trỏ đầu/cuối mảng giúp sử dụng cú pháp \texttt{for (auto\& x : ds)} trên toàn bộ dự án.
+\end{itemize}
+
+\begin{lstlisting}[caption={Kỹ thuật 2 con trỏ (\texttt{xoaNeu}) và QuickSort tối ưu stack (\texttt{include/CauTruc.h}).}]
+template <typename Pred>
+bool xoaNeu(Pred dk) {
+    int j = 0;
+    for (int i = 0; i < n; ++i)
+        if (!dk(data[i])) data[j++] = std::move(data[i]);
+    bool coXoa = (j != n);
+    n = j;
+    return coXoa;
+}
+
+template <typename Cmp>
+void quickSort(int l, int r, Cmp nhoHon) {
+    while (l < r) {
+        T pivot = data[l + (r - l) / 2];
+        int i = l, j = r;
+        while (i <= j) {
+            while (nhoHon(data[i], pivot)) ++i;
+            while (nhoHon(pivot, data[j])) --j;
+            if (i <= j) { std::swap(data[i], data[j]); ++i; --j; }
+        }
+        if (j - l < r - i) { quickSort(l, j, nhoHon); l = i; }
+        else               { quickSort(i, r, nhoHon); r = j; }
+    }
+}
+\end{lstlisting}
+
+\subsubsection{\texttt{Cap<A, B>} --- Cấu trúc cặp giá trị (Pair)}
+Thay thế cho \texttt{std::pair<A, B>} với hai trường \texttt{first} và \texttt{second}. Điểm quan trọng là toán tử \texttt{operator<} được nạp chồng theo thứ tự từ điển (so sánh \texttt{first} trước, bằng nhau mới so sánh \texttt{second}), cho phép dùng \texttt{Cap<string, string>} làm \textbf{khóa kép (composite key)} trong cây tìm kiếm \texttt{Map}.
+
+\subsubsection{\texttt{Map<Key, Value>} --- Cây nhị phân tìm kiếm (Binary Search Tree --- BST)}
+Thay thế cho \texttt{std::map<Key, Value>}, cài đặt bằng các nút \texttt{Node} chứa \texttt{khoa}, \texttt{giaTri} và hai con trỏ \texttt{left}, \texttt{right} thỏa tính chất $\text{left} < \text{node} < \text{right}$:
+
+\begin{itemize}[leftmargin=1.5em]
+    \item \textbf{\texttt{operator[](const Key\& k)}:} Duyệt từ gốc \texttt{goc} theo phép so sánh \texttt{<}. Nếu tìm thấy khóa \texttt{k} thì trả về tham chiếu \texttt{Value\&}; nếu chưa tồn tại thì tự tạo nút lá mới \texttt{new Node(k)} và trả về tham chiếu tới giá trị khởi tạo mặc định.
+    \item \textbf{\texttt{tim(const Key\& k)}:} Tra cứu không làm biến đổi cây, trả về con trỏ \texttt{Value*} (hoặc \texttt{nullptr}).
+    \item \textbf{Duyệt trung thứ tự LNR (\texttt{duyetLNR}):} Duyệt nhánh trái $\rightarrow$ nút gốc $\rightarrow$ nhánh phải trong $O(n)$, tự động cho ra kết quả theo \textbf{thứ tự khóa tăng dần}.
+    \item \textbf{Giải phóng hậu thứ tự LRN (\texttt{huy}):} Hủy nhánh trái và nhánh phải trước khi \texttt{delete x}, đảm bảo không rò rỉ bộ nhớ và không truy cập con trỏ treo.
+\end{itemize}
+
+\begin{highlightbox}{Ứng dụng kết hợp \texttt{Map} và \texttt{Cap} trong bài toán tính lương (\texttt{include/TinhLuong.h})}
+Để tổng hợp bảng lương theo tháng/năm của toàn bộ tài xế từ danh sách chuyến xe hoàn thành, hàm \texttt{tinhBangLuong()} sử dụng hai cây BST:
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt]
+    \item \texttt{Map<string, LuongTaiXe> bang}: Gom nhóm số chuyến, tổng km, doanh thu, chiết khấu ($25\%$) và phí nền tảng ($5{,}000\text{đ}$ xe 4 chỗ / $8{,}000\text{đ}$ xe $\ge 7$ chỗ) theo từng \texttt{maTaiXe}.
+    \item \texttt{Map<Cap<string, string>, Cap<int, double>{}> theoNgay}: Khóa là cặp \texttt{(maTaiXe, ngày)}, giá trị là cặp \texttt{(số chuyến trong ngày, doanh thu trong ngày)} để cộng thưởng bậc thang ($\ge 3$ chuyến $+2\%$, $\ge 5$ chuyến $+4\%$, $\ge 8$ chuyến $+6\%$).
+    \item Khi gọi \texttt{bang.duyet(...)}, thứ tự duyệt LNR tự động xuất bảng lương theo chiều tăng dần của mã tài xế.
+\end{enumerate}
+\end{highlightbox}
+
+\subsection{CTDL bảng băm tối ưu tầng Giao diện và các giải thuật tối ưu khác}
+
+Khi lượng dữ liệu tăng lên hàng nghìn tài xế và chuyến xe, dự án áp dụng thêm 3 kỹ thuật tối ưu quan trọng:
+
+\begin{enumerate}[leftmargin=1.5em]
+    \item \textbf{Bảng băm \texttt{QHash<K, V>} ($O(1)$ trung bình):} Tại \texttt{TaxiPage}, \texttt{TripPage} và \texttt{StatsPage}, thay vì mỗi dòng trên bảng phải duyệt tuyến tính \texttt{dsTaiXe} để tìm tên tài xế (gây độ phức tạp $O(M \times N)$ với $M$ chuyến/taxi và $N$ tài xế), chương trình dựng một bảng băm \texttt{tenTheoMa} một lần tốn $O(N)$, sau đó mỗi dòng tra cứu trong $O(1)$ $\rightarrow$ tổng chi phí giảm mạnh xuống còn \textbf{$O(M + N)$}.
+    \item \textbf{Tập hợp băm \texttt{QSet<QString>} ($O(1)$ trung bình):} Trong \texttt{AssignDriverDialog} (\texttt{TaxiPage.cpp}), \texttt{selectedMaTX} lưu trạng thái các tài xế đã chọn khi lọc/tìm kiếm thời gian thực trên bảng ảo hóa thay vì tạo hơn $1{,}300$ widget \texttt{QCheckBox} riêng lẻ.
+    \item \textbf{Duyệt ngược (Reverse Scan) và lưu con trỏ \texttt{const T*}:}
+    \begin{itemize}[leftmargin=1.2em]
+        \item Trong \texttt{\small QuanLyChuyenXe.h}, các hàm \texttt{\small timChuyenDangDi}, \texttt{\small taiXeDangChay}, \texttt{\small taxiDangChay}, \texttt{\small hoanThanhChuyen}, \texttt{\small huyChuyen} duyệt từ \texttt{\small size() - 1} về \texttt{\small 0}. Do chuyến mới luôn được thêm vào cuối danh sách, các chuyến đang chạy (\texttt{\small DANG\_DI}) nằm gần cuối nên được tìm thấy gần như tức thời ($O(1)$ thực tế).
+        \item Khi lọc hiển thị (\texttt{DanhSach<Taxi*>}, \texttt{DanhSach<const ChuyenXe*>}), danh sách chỉ lưu con trỏ 8 byte thay vì sao chép toàn bộ đối tượng nhiều chuỗi ký tự.
+    \end{itemize}
+\end{enumerate}
+
+\subsection{Bảng tổng hợp độ phức tạp thời gian (Big-O)}
+
+\begin{table}[htbp]
+    \centering\small
+    \caption{Độ phức tạp thời gian của các cấu trúc dữ liệu và thao tác cốt lõi.}
+    \begin{tabularx}{\textwidth}{>{\bfseries}l >{\raggedright\arraybackslash}p{4.3cm} c c >{\raggedright\arraybackslash}X}
+        \toprule
+        CTDL & Thao tác & Trung bình & Xấu nhất & Ghi chú cài đặt \\
+        \midrule
+        \texttt{DanhSach<T>} & Truy cập \texttt{a[i]} & $O(1)$ & $O(1)$ & Mảng liên tiếp trên Heap \\
+        & Thêm cuối \texttt{push\_back} & $O(1)^*$ & $O(n)$ & $^*$Amortized nhờ nhân đôi \texttt{cap} \\
+        & Tìm \texttt{timViTri} / \texttt{chua} & $O(n)$ & $O(n)$ & Duyệt tuyến tính \\
+        & Xóa \texttt{xoaTai} / \texttt{xoaNeu} & $O(n)$ & $O(n)$ & \texttt{xoaNeu} dùng 2 con trỏ 1 lượt \\
+        & Sắp xếp \texttt{sapXep} & $O(n\log n)$ & $O(n^2)$ & QuickSort, stack tối đa $O(\log n)$ \\
+        \midrule
+        \texttt{Map<K, V>} & Chèn / Tra cứu \texttt{m[k]}, \texttt{tim} & $O(\log n)$ & $O(n)$ & BST thường (xấu nhất khi lệch) \\
+        & Duyệt LNR \texttt{duyet} / Hủy & $O(n)$ & $O(n)$ & LNR xuất khóa tăng dần \\
+        \midrule
+        \texttt{QHash} / \texttt{QSet} & Thêm / Tra cứu / Xóa & $O(1)$ & $O(n)$ & Bảng băm chuẩn Qt \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+% =====================================================================
+% PHAN 4: HAN CHE, HUONG CAI TIEN & CAU HOI VAN DAP
+% =====================================================================
+\newpage
+\section{Đánh giá hạn chế, hướng cải tiến và câu hỏi vấn đáp}
+
+\subsection{Hạn chế hiện tại và hướng nâng cấp}
+
+\begin{warnbox}{Nhìn nhận thẳng thắn các điểm có thể cải tiến (rất hữu ích khi phản biện)}
+\begin{enumerate}[leftmargin=1.4em, itemsep=4pt]
+    \item \textbf{\texttt{Map<K, V>} là BST chưa tự cân bằng:} Nếu dữ liệu chèn vào có khóa đã sắp xếp sẵn (ví dụ \texttt{TX001}, \texttt{TX002}, \texttt{TX003},...), cây bị suy biến thành danh sách liên kết làm thời gian tra cứu tụt xuống $O(n)$ và đệ quy \texttt{huy()}/\texttt{copy()} tốn nhiều stack. \textit{Hướng cải tiến:} Nâng cấp thành \textbf{cây tự cân bằng AVL hoặc Red-Black Tree} để bảo đảm chiều cao luôn là $O(\log n)$.
+    \item \textbf{Tìm kiếm theo mã ở các lớp \texttt{QuanLy*} đang là $O(n)$:} Các hàm \texttt{timTheoBienSo()}, \texttt{coSoGPLX()}, \texttt{coMaTX()} hiện quét tuyến tính trên \texttt{DanhSach}. \textit{Hướng cải tiến:} Duy trì thêm bảng chỉ mục (Index) ánh xạ \texttt{mã $\rightarrow$ chỉ số} bằng cây cân bằng hoặc bảng băm để tra cứu nhanh hơn khi dữ liệu lớn.
+    \item \textbf{\texttt{Map<K, V>} chưa cài hàm xóa lẻ một khóa (\texttt{erase}):} Hiện tại \texttt{Map} chỉ phục vụ cộng dồn lương rồi giải phóng toàn bộ cây. Nếu mở rộng cho nghiệp vụ cập nhật động, cần bổ sung thuật toán xóa nút BST với đủ 3 trường hợp (nút lá, 1 con, 2 con).
+    \item \textbf{Lưu trữ tệp văn bản (\texttt{ghiFile()} ghi đè toàn bộ tệp):} Với tập dữ liệu quy mô vừa và nhỏ thì đơn giản, dễ kiểm tra; ở quy mô doanh nghiệp nên nâng cấp tầng Persistence lên hệ quản trị cơ sở dữ liệu như SQLite hoặc PostgreSQL mà không cần sửa tầng nghiệp vụ.
+\end{enumerate}
+\end{warnbox}
+
+\subsection{Bộ câu hỏi vấn đáp trọng tâm cho buổi bảo vệ}
+
+\begin{enumerate}[leftmargin=1.5em, itemsep=6pt]
+    \item \textbf{Tính đa hình trong đồ án thể hiện rõ nhất ở đâu? Nếu không dùng đa hình thì sao?}\\
+    \textit{Trả lời:} Thể hiện rõ nhất tại lớp trừu tượng \texttt{NguoiDung} với 2 phương thức thuần ảo \texttt{danhSachChucNang()} và \texttt{tenVaiTro()} được \texttt{QuanLy} và \texttt{DieuHanh} ghi đè (\texttt{override}). Nhờ con trỏ lớp cha \texttt{NguoiDung}, \texttt{MainWindow} tự sinh giao diện đúng quyền mà không phải viết chuỗi \texttt{if/else} kiểm tra vai trò, dễ dàng thêm vai trò mới về sau.
+
+    \item \textbf{Tại sao hàm hủy $\sim$\texttt{NguoiDung()} phải khai báo từ khóa \texttt{virtual}?}\\
+    \textit{Trả lời:} Vì các đối tượng lớp con (\texttt{QuanLy}, \texttt{DieuHanh}) được quản lý và hủy thông qua con trỏ lớp cha (\texttt{unique\_ptr<NguoiDung>} / \texttt{shared\_ptr<NguoiDung>}). Nếu không có \texttt{virtual}, khi hủy chỉ gọi destructor lớp cha mà bỏ qua phần tài nguyên của lớp con, gây hành vi không xác định (undefined behavior) hoặc rò rỉ bộ nhớ.
+
+    \item \textbf{Tại sao \texttt{DanhSach<T>} phải tự viết Copy Constructor, Move Constructor và \texttt{operator=}?}\\
+    \textit{Trả lời:} Vì \texttt{DanhSach<T>} quản lý trực tiếp mảng động \texttt{T* data} trên Heap. Tự cài đặt \textbf{Rule of Five} giúp sao chép sâu (\textit{deep copy}) an toàn, hỗ trợ di chuyển tài nguyên (\textit{move semantics}) nhanh và ngăn lỗi \textit{double free} khi hai bản sao cùng giải phóng một vùng nhớ.
+
+    \item \textbf{Tại sao trong \texttt{Taxi} chỉ lưu \texttt{DanhSach<string> dsMaTaiXe} mà không lưu \texttt{DanhSach<TaiXe*>} hay \texttt{DanhSach<TaiXe>}?}\\
+    \textit{Trả lời:} Lưu mã định danh đóng vai trò khóa ngoại giúp tránh dư thừa dữ liệu (khi sửa thông tin tài xế không phải cập nhật nhiều bản sao) và tránh lỗi \textbf{con trỏ treo (dangling pointer)} khi \texttt{DanhSach<TaiXe>} gọi \texttt{tangSucChua()} cấp phát sang vùng nhớ mới hoặc khi xóa tài xế.
+
+    \item \textbf{Vì sao chọn QuickSort khử đệ quy đuôi trong \texttt{DanhSach} và cây BST trong \texttt{TinhLuong}?}\\
+    \textit{Trả lời:} QuickSort khử đệ quy đuôi cho tốc độ trung bình $O(n\log n)$ tại chỗ (in-place) với độ sâu stack bị chặn ở $O(\log n)$. Cây BST (\texttt{Map}) trong \texttt{TinhLuong.h} vừa giúp gom nhóm theo khóa đơn (\texttt{maTX}) và khóa kép (\texttt{maTX, ngày}) với tốc độ tra cứu trung bình $O(\log n)$, vừa tự động xuất bảng lương tăng dần theo mã tài xế nhờ duyệt LNR.
+\end{enumerate}
+
+\end{document}
