@@ -15,6 +15,8 @@
 #include <QDateTime>
 #include <QScrollArea>
 #include <QTimer>
+#include <QHash>
+#include <QSet>
 
 BookingPage::BookingPage(HeThongTaxi* ht, QWidget* parent)
     : QWidget(parent), heThong(ht) {
@@ -44,6 +46,8 @@ BookingPage::BookingPage(HeThongTaxi* ht, QWidget* parent)
     spinKhoangCach->setRange(0.1, 200);
     spinKhoangCach->setValue(12.5);
     spinKhoangCach->setSuffix(" km");
+    connect(spinKhoangCach, QOverload<double>::of(&QDoubleSpinBox::valueChanged),
+            this, [this](double) { capNhatCuocDuKien(); });
 
     spinSoKhach = new QSpinBox(leftCard);
     spinSoKhach->setRange(1, 16);
@@ -90,6 +94,15 @@ BookingPage::BookingPage(HeThongTaxi* ht, QWidget* parent)
     cbTaiXe = new QComboBox(rightCard);
     rightLay->addWidget(cbTaiXe);
 
+    auto* fareRow = new QHBoxLayout();
+    fareRow->addWidget(new QLabel("<b>Cước phí dự kiến:</b>", rightCard));
+    fareRow->addStretch();
+    lblCuocDuKien = new QLabel(rightCard);
+    lblCuocDuKien->setStyleSheet("font-size: 18px; font-weight: bold; color: #4285C7;");
+    fareRow->addWidget(lblCuocDuKien);
+    rightLay->addLayout(fareRow);
+    capNhatCuocDuKien();
+
     btnXacNhan = new QPushButton("XÁC NHẬN ĐẶT XE", rightCard);
     btnXacNhan->setObjectName("btnSuccess");
     btnXacNhan->setMinimumHeight(46);
@@ -124,19 +137,67 @@ void BookingPage::hienThiDanhSachTaxi() {
         return;
     }
 
+    // Dựng tập tài xế / taxi đang bận trong 1 lượt duyệt để ưu tiên xe có sẵn tài xế rảnh
+    QSet<QString> taiXeBan;
+    QSet<QString> taxiBan;
+    for (const auto& c : heThong->chuyenXe().layDanhSach()) {
+        if (c.getTrangThai() == DANG_DI) {
+            if (!c.getMaTaiXe().empty()) taiXeBan.insert(QString::fromStdString(c.getMaTaiXe()));
+            taxiBan.insert(QString::fromStdString(c.getBienSoTaxi()));
+        }
+    }
+    QHash<QString, const TaiXe*> txRanhMap;
+    for (const auto& tx : heThong->taiXe().layDanhSach()) {
+        QString ma = QString::fromStdString(tx.getMaTX());
+        if (tx.getTrangThai() == DANG_HOAT_DONG && !taiXeBan.contains(ma)) {
+            txRanhMap.insert(ma, &tx);
+        }
+    }
+
+    DanhSach<Cap<Taxi*, int>> coTaiXe;
+    DanhSach<Cap<Taxi*, int>> chuaCoTaiXe;
+    for (auto* t : ds) {
+        if (taxiBan.contains(QString::fromStdString(t->getBienSo()))) continue;
+        int demTx = 0;
+        for (const auto& maTX : t->getDsMaTaiXe()) {
+            auto it = txRanhMap.constFind(QString::fromStdString(maTX));
+            if (it != txRanhMap.constEnd() &&
+                hangBangLaiPhuHopSucChua(it.value()->getBangLai(), t->getSucChua())) {
+                ++demTx;
+            }
+        }
+        if (demTx > 0) coTaiXe.push_back(Cap<Taxi*, int>(t, demTx));
+        else chuaCoTaiXe.push_back(Cap<Taxi*, int>(t, 0));
+    }
+
+    DanhSach<Cap<Taxi*, int>> dsUuTien;
+    for (const auto& p : coTaiXe) dsUuTien.push_back(p);
+    for (const auto& p : chuaCoTaiXe) dsUuTien.push_back(p);
+
+    if (dsUuTien.empty()) {
+        dsTaxiLayout->addWidget(new QLabel(
+            "Không có taxi nào sẵn sàng và đủ chỗ cho số khách đã nhập.", dsTaxiContainer));
+        return;
+    }
+
     const int GIOI_HAN = 20;
     bool firstSet = false;
     int dem = 0;
-    for (auto* t : ds) {
+    for (const auto& itemTx : dsUuTien) {
         if (++dem > GIOI_HAN) break;
+        Taxi* t = itemTx.first;
+        int soTxRanh = itemTx.second;
         QString bienSo = QString::fromStdString(t->getBienSo());
         auto* card = new QPushButton(dsTaxiContainer);
         card->setCheckable(true);
         card->setCursor(Qt::PointingHandCursor);
         card->setMinimumHeight(64);
         card->setProperty("bienSo", bienSo);
-        card->setText(QString("Biển số: %1   |   %2 chỗ")
-                      .arg(bienSo).arg(t->getSucChua()));
+        QString txBadge = (soTxRanh > 0)
+            ? QString("%1 tài xế rảnh").arg(soTxRanh)
+            : QString("Chưa có tài xế rảnh");
+        card->setText(QString("Biển số: %1   |   %2 chỗ   |   %3")
+                      .arg(bienSo).arg(t->getSucChua()).arg(txBadge));
         card->setStyleSheet(
             "QPushButton { text-align: left; padding: 12px 16px; border: 1px solid #96948C;"
             " border-radius: 6px; background: white; font-size: 15px; }"
@@ -147,14 +208,19 @@ void BookingPage::hienThiDanhSachTaxi() {
 
         if (!firstSet) { chonTaxi(bienSo); firstSet = true; }
     }
-    if (ds.size() > GIOI_HAN) {
+    if (dsUuTien.size() > GIOI_HAN) {
         auto* lblBot = new QLabel(
-            QString("Đang hiển thị %1 / %2 taxi phù hợp. Nhập đúng số khách để thu hẹp danh sách.")
-                .arg(GIOI_HAN).arg(ds.size()),
+            QString("Đang hiển thị %1 / %2 taxi phù hợp (ưu tiên xe vừa chỗ & có sẵn tài xế rảnh).")
+                .arg(GIOI_HAN).arg(dsUuTien.size()),
             dsTaxiContainer);
         lblBot->setStyleSheet("color:#96948C; padding:8px;");
         dsTaxiLayout->addWidget(lblBot);
     }
+}
+
+void BookingPage::capNhatCuocDuKien() {
+    double cuoc = ChuyenXe::tinhCuocPhiTheoKm(spinKhoangCach->value());
+    lblCuocDuKien->setText(dinhDangTien(cuoc));
 }
 
 void BookingPage::refresh() {

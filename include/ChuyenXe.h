@@ -28,10 +28,14 @@ public:
         cuocPhi = tinhCuocPhi();
     }
 
-    double tinhCuocPhi() const {
+    static double tinhCuocPhiTheoKm(double km) {
         const double GIA_MO_CUA = 11000.0;
         const double DON_GIA_KM = 15000.0;
-        return GIA_MO_CUA + khoangCach * DON_GIA_KM;
+        return GIA_MO_CUA + km * DON_GIA_KM;
+    }
+
+    double tinhCuocPhi() const {
+        return tinhCuocPhiTheoKm(khoangCach);
     }
 
     const string& getMaChuyen() const { return maChuyen; }

@@ -41,13 +41,16 @@ public:
         return nullptr;
     }
 
-    // Loc taxi dang san sang, uu tien... (o day minh hoa: sap xep theo bien so)
+    // Loc taxi dang san sang, uu tien xe vua du cho nhat (suc chua tang dan), sau do theo bien so
     DanhSach<Taxi*> timTaxiPhuHop(int soKhachToiThieu = 1) {
         DanhSach<Taxi*> ketQua;
         for (auto& t : dsTaxi)
             if (t.kiemTraSanSang() && t.getSucChua() >= soKhachToiThieu)
                 ketQua.push_back(&t);
-        ketQua.sapXep([](Taxi* a, Taxi* b) { return a->getBienSo() < b->getBienSo(); });
+        ketQua.sapXep([](Taxi* a, Taxi* b) {
+            if (a->getSucChua() != b->getSucChua()) return a->getSucChua() < b->getSucChua();
+            return a->getBienSo() < b->getBienSo();
+        });
         return ketQua;
     }
 

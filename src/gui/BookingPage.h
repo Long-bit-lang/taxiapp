@@ -8,6 +8,7 @@ class QSpinBox;
 class QComboBox;
 class QVBoxLayout;
 class QPushButton;
+class QLabel;
 
 class BookingPage : public QWidget {
     Q_OBJECT
@@ -33,9 +34,11 @@ private:
     QComboBox* cbTaiXe;
     QVBoxLayout* dsTaxiLayout;
     QWidget* dsTaxiContainer;
+    QLabel* lblCuocDuKien;
     QPushButton* btnXacNhan;
     QString bienSoDangChon;
 
     void hienThiDanhSachTaxi();
     void chonTaxi(const QString& bienSo);
+    void capNhatCuocDuKien();
 };

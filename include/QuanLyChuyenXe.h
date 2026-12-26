@@ -107,7 +107,7 @@ public:
     double tongDoanhThu() const {
         double tong = 0;
         for (auto& c : dsChuyenXe)
-            if (c.getTrangThai() != DA_HUY) tong += c.getCuocPhi();
+            if (c.getTrangThai() == HOAN_THANH) tong += c.getCuocPhi();
         return tong;
     }
 
